@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: ifs25056-proyek-pbo2026-springboot
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_DATABASE:kapsulkunci}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: never
+  devtools:
+    restart:
+      enabled: true
+      # Polling lebih andal di Windows daripada native file watch.
+      poll-interval: 1s
+      quiet-period: 400ms
+    liveload:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: ${APP_PORT:${PORT:8080}}
+  compression:
+    enabled: true
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: KAPSULKUNCISESSION
+        http-only: true
+
+app:
+  root-username: ${ROOT_USERNAME:admin}
+  root-password: ${ROOT_PASSWORD:admin}
+  upload-dir: ${UPLOAD_DIR:uploads}
+  vault-secret: ${VAULT_SECRET:}
+  release-check-seconds: ${RELEASE_CHECK_SECONDS:60}
+vaadin:
+  launch-browser: false
+  liveReload:
+    enabled: true

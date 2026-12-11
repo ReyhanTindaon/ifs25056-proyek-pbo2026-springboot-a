@@ -1,0 +1,312 @@
+:root {
+  color-scheme: light dark;
+  --kk-bg: light-dark(#edf4f2, #0d171a);
+  --kk-surface: light-dark(#ffffff, #172428);
+  --kk-border: light-dark(#d5e4df, #30484e);
+  --kk-text: light-dark(#142b2e, #edf5f3);
+  --kk-muted: light-dark(#587071, #9cb2b0);
+  --kk-primary: light-dark(#087f78, #48d1b3);
+  --kk-on-primary: light-dark(#ffffff, #0d171a);
+  --kk-field-bg: light-dark(#ffffff, #1d2c31);
+  --kk-focus: light-dark(#005fcc, #8fc5ff);
+  --kk-accent: #d9a441;
+  --kk-shadow: 0 18px 55px rgb(11 49 48 / 12%);
+  --kk-status-draft-text: #694800;
+  --kk-status-draft-bg: #fff0c2;
+  --kk-status-sealed-text: #174f76;
+  --kk-status-sealed-bg: #e1f1ff;
+  --kk-status-released-text: #17643a;
+  --kk-status-released-bg: #e2f5e8;
+  --kk-status-cancelled-text: #842d2d;
+  --kk-status-cancelled-bg: #fde5e5;
+  --kk-severity-critical-text: #842d2d;
+  --kk-severity-critical-bg: #fde5e5;
+  --kk-severity-warning-text: #694800;
+  --kk-severity-warning-bg: #fff0c2;
+  --kk-severity-info-text: #174f76;
+  --kk-severity-info-bg: #e1f1ff;
+  background: var(--kk-bg);
+}
+
+html {
+  --lumo-primary-color: var(--kk-primary);
+  --lumo-primary-text-color: var(--kk-primary);
+  --lumo-primary-contrast-color: var(--kk-on-primary);
+  --lumo-base-color: var(--kk-surface);
+  --lumo-contrast: var(--kk-text);
+  --lumo-body-text-color: var(--kk-text);
+  --lumo-secondary-text-color: var(--kk-muted);
+  --lumo-error-text-color: light-dark(#a51d18, #ff8a80);
+  --lumo-warning-text-color: light-dark(#775400, #ffd36a);
+  --lumo-font-family: Inter, system-ui, sans-serif;
+}
+
+html[data-kk-theme="dark"] {
+  --kk-status-draft-text: #ffe08a;
+  --kk-status-draft-bg: #41320c;
+  --kk-status-sealed-text: #acd8ff;
+  --kk-status-sealed-bg: #142f45;
+  --kk-status-released-text: #a4e7b5;
+  --kk-status-released-bg: #183b2b;
+  --kk-status-cancelled-text: #ffb0ac;
+  --kk-status-cancelled-bg: #4a2424;
+  --kk-severity-critical-text: #ffb0ac;
+  --kk-severity-critical-bg: #4a2424;
+  --kk-severity-warning-text: #ffe08a;
+  --kk-severity-warning-bg: #41320c;
+  --kk-severity-info-text: #acd8ff;
+  --kk-severity-info-bg: #142f45;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--kk-text);
+  background:
+    radial-gradient(900px 500px at 100% 0, rgb(217 164 65 / 13%), transparent 65%),
+    radial-gradient(850px 540px at 0 10%, rgb(8 127 120 / 12%), transparent 62%),
+    var(--kk-bg);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+vaadin-app-layout { min-height: 100vh; background: transparent; }
+vaadin-app-layout::part(navbar) {
+  background: color-mix(in srgb, var(--kk-surface) 88%, transparent);
+  border-bottom: 1px solid var(--kk-border);
+  backdrop-filter: blur(14px);
+}
+vaadin-app-layout::part(drawer) {
+  background: var(--kk-surface);
+  border-inline-end: 1px solid var(--kk-border);
+}
+
+.kk-auth-page {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(380px, 1.1fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: center;
+  min-height: 100vh;
+  max-width: 1180px;
+  margin: auto;
+  padding: clamp(1.25rem, 5vw, 4rem);
+}
+.kk-auth-hero { max-width: 32rem; }
+.kk-auth-hero h2 { margin: 2rem 0 0.75rem; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.08; }
+.kk-auth-hero p, .kk-auth-card .intro { color: var(--kk-muted); line-height: 1.65; }
+.kk-feature-list { display: grid; gap: 0.8rem; padding: 0; list-style: none; }
+.kk-feature-list li { padding: 0.8rem 1rem; border: 1px solid var(--kk-border); border-radius: 0.8rem; }
+.kk-brand { display: inline-flex; align-items: center; gap: 0.7rem; font-size: 1.35rem; font-weight: 800; }
+.kk-brand-badge { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.85rem; color: #263238; background: var(--kk-accent); }
+.kk-brand-name { color: var(--kk-primary); }
+.kk-auth-main { width: 100%; max-width: 34rem; justify-self: center; }
+.kk-auth-theme { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+.kk-auth-card {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--kk-border);
+  border-radius: 1.25rem;
+  background: var(--kk-surface);
+  box-shadow: var(--kk-shadow);
+}
+.kk-auth-card h1 { margin-top: 0; }
+.kk-auth-form { display: grid; gap: 1rem; }
+.kk-field { display: grid; gap: 0.45rem; margin-block: 0.8rem; }
+.kk-field input, .kk-auth-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.65rem 0.8rem;
+  color: var(--kk-text);
+  border: 1px solid var(--kk-border);
+  border-radius: 0.65rem;
+  background: var(--kk-bg);
+}
+.kk-password-row { display: flex; gap: 0.5rem; }
+.kk-btn, .kk-btn-ghost {
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.65rem;
+  color: var(--kk-on-primary);
+  background: var(--kk-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kk-btn { width: 100%; margin-top: 0.5rem; }
+.kk-btn-ghost { color: var(--kk-text); border: 1px solid var(--kk-border); background: transparent; }
+.kk-link { display: block; margin-top: 0.9rem; color: var(--kk-primary); }
+.kk-theme-switch { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--kk-border); border-radius: 999px; background: var(--kk-surface); }
+.kk-theme-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.45rem 0.7rem; border: 0; border-radius: 999px; color: var(--kk-text); background: transparent; cursor: pointer; }
+.kk-theme-btn[aria-pressed="true"] { color: var(--kk-on-primary); background: var(--kk-primary); }
+
+.kk-topbar { min-width: 0; gap: 0.8rem; padding-inline: 0.75rem; }
+.kk-crumb { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; min-width: 0; color: var(--kk-muted); overflow-wrap: anywhere; }
+.kk-crumb-current { color: var(--kk-text); font-weight: 700; }
+.kk-top-avatar, .kk-avatar { display: grid; place-items: center; flex: 0 0 auto; border-radius: 50%; background: var(--kk-primary); color: var(--kk-on-primary); font-weight: 700; }
+.kk-top-avatar { width: 2.25rem; height: 2.25rem; }
+.kk-avatar { width: 2.75rem; height: 2.75rem; object-fit: cover; }
+.kk-user-card { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem; border: 1px solid var(--kk-border); border-radius: 1rem; }
+.kk-user-meta { display: grid; gap: 0.2rem; min-width: 0; }
+.kk-user-name { font-weight: 700; overflow-wrap: anywhere; }
+.kk-user-role { color: var(--kk-muted); font-size: 0.85rem; }
+.kk-nav { display: grid; gap: 0.35rem; margin-block: 1rem; }
+.kk-nav-link { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border-radius: 0.7rem; color: var(--kk-text); text-decoration: none; }
+.kk-nav-link:hover, .kk-nav-link[highlight="true"] { background: color-mix(in srgb, var(--kk-primary) 14%, transparent); }
+.kk-nav-link .icon, .kk-i { display: inline-flex; }
+.kk-logout { margin-top: auto; }
+.kk-placeholder { box-sizing: border-box; max-width: 70rem; margin: 0 auto; }
+.kk-dashboard-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; width: 100%; }
+.kk-dashboard-card, .kk-dashboard-vault {
+  box-sizing: border-box;
+  padding: 1rem;
+  border: 1px solid var(--kk-border);
+  border-radius: 1rem;
+  background: var(--kk-surface);
+  box-shadow: var(--kk-shadow);
+}
+.kk-dashboard-card { min-width: 0; }
+.kk-dashboard-card h2 { overflow-wrap: anywhere; font-size: 1.25rem; }
+.kk-dashboard-vault { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 0.4rem 1rem; width: 100%; }
+.kk-dashboard-vault h3, .kk-dashboard-vault p { margin-block: 0.35rem; }
+.kk-dashboard-vault svg { grid-column: 2; grid-row: 1 / span 5; width: min(100%, 22rem); }
+.kk-status-badge, .kk-severity-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 1.8rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.kk-status-draft { color: var(--kk-status-draft-text); background: var(--kk-status-draft-bg); }
+.kk-status-sealed { color: var(--kk-status-sealed-text); background: var(--kk-status-sealed-bg); }
+.kk-status-released { color: var(--kk-status-released-text); background: var(--kk-status-released-bg); }
+.kk-status-cancelled { color: var(--kk-status-cancelled-text); background: var(--kk-status-cancelled-bg); }
+.kk-severity-critical { color: var(--kk-severity-critical-text); background: var(--kk-severity-critical-bg); }
+.kk-severity-warning { color: var(--kk-severity-warning-text); background: var(--kk-severity-warning-bg); }
+.kk-severity-info { color: var(--kk-severity-info-text); background: var(--kk-severity-info-bg); }
+.kk-responsive-row { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; width: 100%; }
+.kk-responsive-row > * { box-sizing: border-box; flex: 1 1 11rem; min-width: min(100%, 11rem); }
+.kk-responsive-row > vaadin-button.kk-touch-button { flex: 0 0 auto; min-width: 8rem; }
+.kk-grid-actions { box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 0.4rem; width: 100%; }
+.kk-grid-actions > * { flex: 1 1 5rem; min-width: 0; }
+.kk-touch-button { min-height: 2.75rem; }
+.kk-view-content { box-sizing: border-box; width: 100%; min-width: 0; }
+.kk-wrapping-cell { display: block; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.kk-scroll-tabs { max-width: 100%; overflow-x: auto; }
+.kk-inline-error {
+  box-sizing: border-box;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--lumo-error-text-color);
+  border-radius: 0.65rem;
+  color: var(--lumo-error-text-color);
+  background: color-mix(in srgb, var(--lumo-error-text-color) 9%, var(--kk-surface));
+}
+
+vaadin-app-layout::part(content) { min-width: 0; }
+vaadin-horizontal-layout { box-sizing: border-box; min-width: 0; }
+vaadin-text-field, vaadin-text-area, vaadin-password-field, vaadin-combo-box,
+vaadin-select, vaadin-integer-field, vaadin-date-picker, vaadin-date-time-picker {
+  box-sizing: border-box;
+  min-width: 0;
+  --lumo-base-color: var(--kk-field-bg);
+  --lumo-contrast: var(--kk-text);
+  --lumo-secondary-text-color: var(--kk-muted);
+}
+vaadin-text-field::part(input-field), vaadin-text-area::part(input-field),
+vaadin-password-field::part(input-field), vaadin-combo-box::part(input-field),
+vaadin-select::part(input-field), vaadin-integer-field::part(input-field),
+vaadin-date-picker::part(input-field), vaadin-date-time-picker::part(input-field) {
+  min-height: 2.75rem;
+  color: var(--kk-text);
+  border: 1px solid var(--kk-border);
+  background-color: var(--kk-field-bg);
+}
+.kk-vault-description::part(input-field) { height: 2.75rem; }
+vaadin-text-field::part(label), vaadin-text-area::part(label),
+vaadin-password-field::part(label), vaadin-combo-box::part(label),
+vaadin-select::part(label), vaadin-integer-field::part(label),
+vaadin-date-picker::part(label), vaadin-date-time-picker::part(label) {
+  color: var(--kk-text);
+  font-weight: 600;
+}
+vaadin-button::part(button) { min-height: 2.75rem; }
+vaadin-grid {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  --lumo-base-color: var(--kk-surface);
+  --lumo-contrast: var(--kk-text);
+  --lumo-secondary-text-color: var(--kk-muted);
+}
+vaadin-grid::part(header-cell) {
+  color: var(--kk-text);
+  background-color: color-mix(in srgb, var(--kk-surface) 85%, var(--kk-primary));
+}
+vaadin-grid::part(cell) { color: var(--kk-text); }
+.kk-wrapping-grid::part(cell) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+vaadin-tabs { box-sizing: border-box; width: 100%; max-width: 100%; }
+vaadin-tabs::part(tabs) { max-width: 100%; overflow-x: auto; }
+vaadin-tab { flex-shrink: 0; color: var(--kk-text); }
+vaadin-dialog-overlay { max-width: calc(100vw - 1rem); }
+vaadin-dialog-overlay::part(overlay) { max-width: calc(100vw - 1rem); }
+vaadin-dialog-overlay::part(content) { max-width: calc(100vw - 1rem); overflow-x: auto; }
+vaadin-dialog-overlay::part(header) { color: var(--kk-text); }
+vaadin-dialog-overlay::part(content), vaadin-dialog-overlay::part(overlay) {
+  color: var(--kk-text);
+  background: var(--kk-surface);
+}
+vaadin-notification { color: var(--kk-text); }
+vaadin-notification::part(overlay) { max-width: min(30rem, calc(100vw - 2rem)); }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible,
+select:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--kk-focus);
+  outline-offset: 3px;
+}
+vaadin-button:focus-visible::part(button),
+vaadin-drawer-toggle:focus-visible::part(button),
+vaadin-text-field:focus-within::part(input-field),
+vaadin-text-area:focus-within::part(input-field),
+vaadin-combo-box:focus-within::part(input-field),
+vaadin-select:focus-within::part(input-field),
+vaadin-integer-field:focus-within::part(input-field),
+vaadin-date-picker:focus-within::part(input-field),
+vaadin-date-time-picker:focus-within::part(input-field) {
+  outline: 3px solid var(--kk-focus);
+  outline-offset: 2px;
+}
+vaadin-tab:focus-visible { outline: 3px solid var(--kk-focus); outline-offset: -3px; }
+vaadin-text-field::part(input-field):hover, vaadin-text-area::part(input-field):hover,
+vaadin-combo-box::part(input-field):hover, vaadin-select::part(input-field):hover {
+  border-color: var(--kk-primary);
+}
+svg text { fill: var(--kk-text); }
+vaadin-vertical-layout > div > svg { max-width: 100%; }
+
+@media (max-width: 760px) {
+  .kk-auth-page { grid-template-columns: 1fr; gap: 1rem; }
+  .kk-auth-hero { display: none; }
+  .kk-auth-main { max-width: 34rem; }
+  .kk-theme-label { display: none; }
+  .kk-dashboard-vault { grid-template-columns: 1fr; }
+  .kk-dashboard-vault svg { grid-column: 1; grid-row: auto; }
+}
+
+@media (max-width: 600px) {
+  .kk-responsive-row { gap: 0.5rem; }
+  .kk-responsive-row > * { flex-basis: 100%; min-width: 0; width: 100%; }
+  .kk-topbar { gap: 0.35rem; padding-inline: 0.4rem; }
+  .kk-crumb { gap: 0.3rem; font-size: 0.875rem; }
+  .kk-dashboard-cards { grid-template-columns: 1fr; }
+  .kk-auth-card { padding: 1.25rem; }
+  vaadin-tabs::part(tabs) { scroll-snap-type: x proximity; }
+  vaadin-tab { scroll-snap-align: start; }
+}
+
+html[data-kk-mode="light"] { color-scheme: light; }
+html[data-kk-mode="dark"] { color-scheme: dark; }

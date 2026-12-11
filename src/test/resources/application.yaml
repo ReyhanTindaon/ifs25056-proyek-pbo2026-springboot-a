@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: ifs25056-proyek-pbo2026-springboot
+  datasource:
+    url: jdbc:h2:mem:kapsulkunci-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  sql:
+    init:
+      mode: never
+
+app:
+  root-username: admin
+  root-password: admin12345
+  upload-dir: target/test-uploads
+vaadin:
+  launch-browser: false
